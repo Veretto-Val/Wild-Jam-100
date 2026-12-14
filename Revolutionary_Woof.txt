@@ -1,0 +1,49 @@
+
+
+different tile types
+- habitat tile
+  - one troop created per turn
+  - other animal tiles held by dogs
+  - dont generate troops when held 
+- food tile
+  - 1 upgrade point per food tiles held (max 3 level)
+  - needs to be allocated per turn(battle), upgrade isn't permentant  
+- empty tiles
+
+Gathering other animals
+- Go to their tile
+- Defeat dog bad guys to save the animals so they help you
+
+Movement:
+- at least two troops, one has to stay behind
+
+different animal options
+- Cat
+- Dog
+	- turn based benefits
+	- 5 turns in + 1 attackagkjbandfkgjbdfg
+- Owls
+	- Chose target at the beginning and lower their attack
+	- + 1 raise if level higher
+- Racoons
+	- Boost the attack of the one in front of it
+	- + 1 lower if level higher
+- Turtles
+	- 1 Shield point for troop in front and behind
+	- Food point gives + shield point
+- Rats
+	- Can attack back of the pack?
+	- Food point + 1 attack
+
+other bonus could be must be attacked first
+
+
+dev work:
+
+- board with x amount of tiles (three types)
+- turn based game (cat turn, dog turn)
+- 
+- auto battler
+	- start phase (organize characters, allocate food/upgrade points)
+	- battle phase
+	- win/lost (what characters die/are left)

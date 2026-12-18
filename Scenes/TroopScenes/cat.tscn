@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://rbgp0fa8ydwg"]
+
+[ext_resource type="Texture2D" uid="uid://blbq5t8n26c0u" path="res://Assets/AutoBattlerSprites/cat_sprite.png" id="1_hcucf"]
+[ext_resource type="Script" uid="uid://c04ytopioq6y8" path="res://Scripts/TroopScripts/cat.gd" id="2_52fj1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_52fj1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_hcucf")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="cat" type="AnimatedSprite2D" unique_id=1437096194]
+scale = Vector2(0.31718746, 0.21084513)
+sprite_frames = SubResource("SpriteFrames_52fj1")
+script = ExtResource("2_52fj1")

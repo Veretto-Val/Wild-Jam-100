@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bn80ttxh8o2vf"]
+
+[ext_resource type="Texture2D" uid="uid://qsey5j48vp4q" path="res://Assets/AutoBattlerSprites/turtle_sprite.png" id="1_c7qbt"]
+[ext_resource type="Script" uid="uid://df33tgctlwuxc" path="res://Scripts/TroopScripts/turtle.gd" id="2_2ssyi"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2ssyi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_c7qbt")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="turtle" type="AnimatedSprite2D" unique_id=2065599511]
+scale = Vector2(0.4453125, 0.39558232)
+sprite_frames = SubResource("SpriteFrames_2ssyi")
+script = ExtResource("2_2ssyi")

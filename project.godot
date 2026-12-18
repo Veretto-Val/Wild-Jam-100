@@ -11,7 +11,13 @@ config_version=5
 [application]
 
 config/name="Wild Jam 100"
+run/main_scene="uid://dom6jml81rviu"
 config/features=PackedStringArray("4.8", "Forward Plus")
+
+[autoload]
+
+BattleData="*uid://rw072c8qgamu"
+
 
 [display]
 

@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://j5jth23gwn22"]
+
+[ext_resource type="Script" uid="uid://0ammjnl6ig7" path="res://Scripts/AutoBattlerScripts/battle.gd" id="1_ip7xm"]
+[ext_resource type="Texture2D" uid="uid://deye7cvfowogf" path="res://Assets/AutoBattlerSprites/battleground_sprite.jpg" id="2_oxp8w"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oxp8w"]
+bg_color = Color(0.61960787, 0.6, 0.6, 0.27450982)
+
+[node name="Battle" type="Control" unique_id=371065286]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ip7xm")
+
+[node name="MainLayout" type="VBoxContainer" parent="." unique_id=725000455]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+
+[node name="BattleInfoPanel" type="Panel" parent="MainLayout" unique_id=57931247]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_oxp8w")
+
+[node name="BattleInfo" type="Label" parent="MainLayout/BattleInfoPanel" unique_id=1256685031]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TeamDisplay" type="HBoxContainer" parent="MainLayout" unique_id=1099103290]
+layout_mode = 2
+size_flags_vertical = 10
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -50)
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="PlayerTeam" type="HBoxContainer" parent="MainLayout/TeamDisplay" unique_id=877076219]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="EnemyTeam" type="HBoxContainer" parent="MainLayout/TeamDisplay" unique_id=2107631180]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1206278814]
+z_index = -1
+position = Vector2(576.5, 325.50003)
+scale = Vector2(1.887255, 1.8808141)
+texture = ExtResource("2_oxp8w")

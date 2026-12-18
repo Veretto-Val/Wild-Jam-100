@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://dhsr2ckfb0ph"]
+
+[ext_resource type="PackedScene" uid="uid://rbgp0fa8ydwg" path="res://Scenes/TroopScenes/cat.tscn" id="1_272bh"]
+[ext_resource type="PackedScene" uid="uid://b8abwdh0i3r25" path="res://Scenes/TroopScenes/dog.tscn" id="2_5vw27"]
+[ext_resource type="PackedScene" uid="uid://d1p5mtsftlsxd" path="res://Scenes/TroopScenes/owl.tscn" id="3_kek77"]
+[ext_resource type="PackedScene" uid="uid://bc0ei3gi6bgy1" path="res://Scenes/TroopScenes/raccoon.tscn" id="4_4c57u"]
+[ext_resource type="Script" path="res://owl.gd" id="4_kek77"]
+[ext_resource type="PackedScene" uid="uid://bn80ttxh8o2vf" path="res://Scenes/TroopScenes/turtle.tscn" id="5_efxa6"]
+[ext_resource type="Script" path="res://raccoon.gd" id="6_4c57u"]
+[ext_resource type="Script" path="res://turtle.gd" id="6_5vw27"]
+[ext_resource type="PackedScene" uid="uid://julfwx3tow11" path="res://Scenes/TroopScenes/rat.tscn" id="6_dg77c"]
+[ext_resource type="Texture2D" path="res://battleground_sprite.jpg" id="7_ycdy4"]
+[ext_resource type="Script" path="res://rat.gd" id="10_efxa6"]
+
+[node name="Main" type="Node2D" unique_id=1826072854]
+
+[node name="Characters" type="Node2D" parent="." unique_id=1141484095]
+
+[node name="cat" parent="Characters" unique_id=1437096194 instance=ExtResource("1_272bh")]
+position = Vector2(325, 1285)
+
+[node name="dog" parent="Characters" unique_id=909155641 instance=ExtResource("2_5vw27")]
+position = Vector2(633, 1287)
+
+[node name="owl" parent="Characters" unique_id=112943050 instance=ExtResource("3_kek77")]
+position = Vector2(969, 1294)
+script = ExtResource("4_kek77")
+
+[node name="raccoon" parent="Characters" unique_id=1664194180 instance=ExtResource("4_4c57u")]
+position = Vector2(1353, 1274)
+script = ExtResource("6_4c57u")
+
+[node name="turtle" parent="Characters" unique_id=2065599511 instance=ExtResource("5_efxa6")]
+position = Vector2(1753.0001, 1266.9999)
+script = ExtResource("6_5vw27")
+
+[node name="rat" parent="Characters" unique_id=632455658 instance=ExtResource("6_dg77c")]
+position = Vector2(2161, 1260)
+script = ExtResource("10_efxa6")
+
+[node name="background" type="Sprite2D" parent="." unique_id=2077125721]
+z_index = -1
+position = Vector2(1311, 746.49994)
+scale = Vector2(4.267974, 4.328488)
+texture = ExtResource("7_ycdy4")

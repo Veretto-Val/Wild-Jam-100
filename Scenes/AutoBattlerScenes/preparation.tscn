@@ -1,0 +1,449 @@
+[gd_scene format=3 uid="uid://dom6jml81rviu"]
+
+[ext_resource type="Texture2D" uid="uid://deye7cvfowogf" path="res://Assets/AutoBattlerSprites/battleground_sprite.jpg" id="1_ktk0c"]
+[ext_resource type="Script" uid="uid://tv5wx437ytsw" path="res://Scripts/AutoBattlerScripts/preparation.gd" id="1_kv5wd"]
+[ext_resource type="PackedScene" uid="uid://rbgp0fa8ydwg" path="res://Scenes/TroopScenes/cat.tscn" id="2_hog70"]
+[ext_resource type="PackedScene" uid="uid://d1p5mtsftlsxd" path="res://Scenes/TroopScenes/owl.tscn" id="3_uhp2j"]
+[ext_resource type="PackedScene" uid="uid://bc0ei3gi6bgy1" path="res://Scenes/TroopScenes/raccoon.tscn" id="4_8q46m"]
+[ext_resource type="PackedScene" uid="uid://bn80ttxh8o2vf" path="res://Scenes/TroopScenes/turtle.tscn" id="5_lseih"]
+[ext_resource type="PackedScene" uid="uid://julfwx3tow11" path="res://Scenes/TroopScenes/rat.tscn" id="6_kfh3h"]
+[ext_resource type="Texture2D" uid="uid://blbq5t8n26c0u" path="res://Assets/AutoBattlerSprites/cat_sprite.png" id="7_8q46m"]
+[ext_resource type="Script" uid="uid://uolonoj8meob" path="res://Scripts/AutoBattlerScripts/CharacterDragButton.gd" id="7_wyeat"]
+[ext_resource type="Texture2D" uid="uid://dqicqtqocuiab" path="res://Assets/AutoBattlerSprites/owl_sprite.png" id="8_lseih"]
+[ext_resource type="Texture2D" uid="uid://drdtg0e15on7f" path="res://Assets/AutoBattlerSprites/raccoon_sprite.png" id="9_kfh3h"]
+[ext_resource type="Texture2D" uid="uid://qsey5j48vp4q" path="res://Assets/AutoBattlerSprites/turtle_sprite.png" id="10_s2s66"]
+[ext_resource type="Texture2D" uid="uid://c4lfhnhasg733" path="res://Assets/AutoBattlerSprites/rat_sprite.png" id="11_wyeat"]
+[ext_resource type="Script" uid="uid://cqvaon00ny1ow" path="res://Scripts/AutoBattlerScripts/TeamSlot.gd" id="13_pla6t"]
+
+[node name="Preparation" type="Control" unique_id=1196246694]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kv5wd")
+cat_scene = ExtResource("2_hog70")
+owl_scene = ExtResource("3_uhp2j")
+raccoon_scene = ExtResource("4_8q46m")
+turtle_scene = ExtResource("5_lseih")
+rat_scene = ExtResource("6_kfh3h")
+
+[node name="MainLayout" type="VBoxContainer" parent="." unique_id=933096658]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="CharacterList" type="HBoxContainer" parent="MainLayout" unique_id=579502148]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CatButton" type="Button" parent="MainLayout/CharacterList" unique_id=718342320]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("7_wyeat")
+character_scene = ExtResource("2_hog70")
+
+[node name="CharacterImage" type="TextureRect" parent="MainLayout/CharacterList/CatButton" unique_id=926857646]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = -1.0
+offset_right = 9.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_8q46m")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CountLabel" type="Label" parent="MainLayout/CharacterList/CatButton" unique_id=1926316581]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -27.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+horizontal_alignment = 2
+vertical_alignment = 2
+resize_font_to_fit = true
+minimum_font_size = 15
+
+[node name="OwlButton" type="Button" parent="MainLayout/CharacterList" unique_id=11303457]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("7_wyeat")
+character_scene = ExtResource("3_uhp2j")
+
+[node name="CharacterImage" type="TextureRect" parent="MainLayout/CharacterList/OwlButton" unique_id=614865513]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_lseih")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CountLabel" type="Label" parent="MainLayout/CharacterList/OwlButton" unique_id=1411745032]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -27.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+horizontal_alignment = 2
+vertical_alignment = 2
+resize_font_to_fit = true
+minimum_font_size = 15
+
+[node name="RaccoonButton" type="Button" parent="MainLayout/CharacterList" unique_id=293866783]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("7_wyeat")
+character_scene = ExtResource("4_8q46m")
+
+[node name="CharacterImage" type="TextureRect" parent="MainLayout/CharacterList/RaccoonButton" unique_id=201431567]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("9_kfh3h")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CountLabel" type="Label" parent="MainLayout/CharacterList/RaccoonButton" unique_id=544232385]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -27.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+horizontal_alignment = 2
+vertical_alignment = 2
+resize_font_to_fit = true
+minimum_font_size = 15
+
+[node name="TurtleButton" type="Button" parent="MainLayout/CharacterList" unique_id=1913260666]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("7_wyeat")
+character_scene = ExtResource("5_lseih")
+
+[node name="CharacterImage" type="TextureRect" parent="MainLayout/CharacterList/TurtleButton" unique_id=491615184]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("10_s2s66")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CountLabel" type="Label" parent="MainLayout/CharacterList/TurtleButton" unique_id=1690208080]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -27.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+horizontal_alignment = 2
+vertical_alignment = 2
+resize_font_to_fit = true
+minimum_font_size = 15
+
+[node name="RatButton" type="Button" parent="MainLayout/CharacterList" unique_id=450041706]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Rat"
+script = ExtResource("7_wyeat")
+character_scene = ExtResource("6_kfh3h")
+
+[node name="CharacterImage" type="TextureRect" parent="MainLayout/CharacterList/RatButton" unique_id=1387032853]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("11_wyeat")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CountLabel" type="Label" parent="MainLayout/CharacterList/RatButton" unique_id=1974453335]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -27.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+horizontal_alignment = 2
+vertical_alignment = 2
+resize_font_to_fit = true
+minimum_font_size = 15
+
+[node name="CharacterInfo" type="PanelContainer" parent="MainLayout" unique_id=1571847721]
+custom_minimum_size = Vector2(0, 130)
+layout_mode = 2
+
+[node name="InfoLayout" type="VBoxContainer" parent="MainLayout/CharacterInfo" unique_id=1751562786]
+layout_mode = 2
+
+[node name="CharacterName" type="Label" parent="MainLayout/CharacterInfo/InfoLayout" unique_id=884441192]
+layout_mode = 2
+text = "Name
+"
+
+[node name="CharacterDescription" type="Label" parent="MainLayout/CharacterInfo/InfoLayout" unique_id=321377909]
+layout_mode = 2
+text = "This is a description."
+
+[node name="Stats" type="HBoxContainer" parent="MainLayout/CharacterInfo/InfoLayout" unique_id=232190860]
+layout_mode = 2
+
+[node name="Health" type="Label" parent="MainLayout/CharacterInfo/InfoLayout/Stats" unique_id=1335306462]
+layout_mode = 2
+text = "Health 1"
+
+[node name="Attack" type="Label" parent="MainLayout/CharacterInfo/InfoLayout/Stats" unique_id=466171600]
+layout_mode = 2
+text = "Attack 2"
+
+[node name="Abilities" type="VBoxContainer" parent="MainLayout/CharacterInfo/InfoLayout" unique_id=997986905]
+layout_mode = 2
+
+[node name="Ability1" type="Label" parent="MainLayout/CharacterInfo/InfoLayout/Abilities" unique_id=1860297230]
+layout_mode = 2
+text = "Ability 1"
+
+[node name="Ability2" type="Label" parent="MainLayout/CharacterInfo/InfoLayout/Abilities" unique_id=1607367611]
+layout_mode = 2
+text = "Ability 2"
+
+[node name="TeamSlot" type="HBoxContainer" parent="MainLayout" unique_id=1678864737]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Slot1" type="Button" parent="MainLayout/TeamSlot" unique_id=552580739]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Slot 1"
+script = ExtResource("13_pla6t")
+
+[node name="Stats" type="HBoxContainer" parent="MainLayout/TeamSlot/Slot1" unique_id=569224313]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="HealthLabel" type="Label" parent="MainLayout/TeamSlot/Slot1/Stats" unique_id=2130123612]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="AttackLabel" type="Label" parent="MainLayout/TeamSlot/Slot1/Stats" unique_id=639658503]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="CharacterImage" type="TextureRect" parent="MainLayout/TeamSlot/Slot1" unique_id=1021988835]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 28.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Slot2" type="Button" parent="MainLayout/TeamSlot" unique_id=681704023]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Slot 2"
+script = ExtResource("13_pla6t")
+
+[node name="Stats" type="HBoxContainer" parent="MainLayout/TeamSlot/Slot2" unique_id=1179574482]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="HealthLabel" type="Label" parent="MainLayout/TeamSlot/Slot2/Stats" unique_id=2121433318]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="AttackLabel" type="Label" parent="MainLayout/TeamSlot/Slot2/Stats" unique_id=20884531]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="CharacterImage" type="TextureRect" parent="MainLayout/TeamSlot/Slot2" unique_id=1415921765]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 28.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Slot3" type="Button" parent="MainLayout/TeamSlot" unique_id=2097071299]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Slot 3"
+script = ExtResource("13_pla6t")
+
+[node name="Stats" type="HBoxContainer" parent="MainLayout/TeamSlot/Slot3" unique_id=1450811807]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="HealthLabel" type="Label" parent="MainLayout/TeamSlot/Slot3/Stats" unique_id=1106984941]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="AttackLabel" type="Label" parent="MainLayout/TeamSlot/Slot3/Stats" unique_id=1443228665]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="CharacterImage" type="TextureRect" parent="MainLayout/TeamSlot/Slot3" unique_id=140734873]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 28.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Slot4" type="Button" parent="MainLayout/TeamSlot" unique_id=1466267782]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Slot 4"
+script = ExtResource("13_pla6t")
+
+[node name="Stats" type="HBoxContainer" parent="MainLayout/TeamSlot/Slot4" unique_id=1317947371]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="HealthLabel" type="Label" parent="MainLayout/TeamSlot/Slot4/Stats" unique_id=1391965318]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="AttackLabel" type="Label" parent="MainLayout/TeamSlot/Slot4/Stats" unique_id=849987950]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="CharacterImage" type="TextureRect" parent="MainLayout/TeamSlot/Slot4" unique_id=1981099268]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 28.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Slot5" type="Button" parent="MainLayout/TeamSlot" unique_id=2090614801]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Slot 5"
+script = ExtResource("13_pla6t")
+
+[node name="Stats" type="HBoxContainer" parent="MainLayout/TeamSlot/Slot5" unique_id=123513610]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="HealthLabel" type="Label" parent="MainLayout/TeamSlot/Slot5/Stats" unique_id=242391056]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="AttackLabel" type="Label" parent="MainLayout/TeamSlot/Slot5/Stats" unique_id=135430978]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="CharacterImage" type="TextureRect" parent="MainLayout/TeamSlot/Slot5" unique_id=519736002]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 28.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StartBattle" type="Button" parent="MainLayout" unique_id=1733432937]
+custom_minimum_size = Vector2(200, 55)
+layout_mode = 2
+text = "Continue to Upgrade and Ability Selection"
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1595946507]
+z_index = -1
+position = Vector2(578, 322)
+scale = Vector2(1.885621, 1.8808137)
+texture = ExtResource("1_ktk0c")
+
+[connection signal="pressed" from="MainLayout/StartBattle" to="." method="start_battle"]

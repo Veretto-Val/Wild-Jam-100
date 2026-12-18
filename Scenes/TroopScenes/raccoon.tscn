@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bc0ei3gi6bgy1"]
+
+[ext_resource type="Texture2D" uid="uid://drdtg0e15on7f" path="res://Assets/AutoBattlerSprites/raccoon_sprite.png" id="1_drkmq"]
+[ext_resource type="Script" uid="uid://4iah1cxsslpc" path="res://Scripts/TroopScripts/raccoon.gd" id="2_yudik"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yudik"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_drkmq")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="raccoon" type="AnimatedSprite2D" unique_id=1664194180]
+scale = Vector2(0.41734692, 0.33367348)
+sprite_frames = SubResource("SpriteFrames_yudik")
+script = ExtResource("2_yudik")

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://d1p5mtsftlsxd"]
+
+[ext_resource type="Texture2D" uid="uid://dqicqtqocuiab" path="res://Assets/AutoBattlerSprites/owl_sprite.png" id="1_5a64n"]
+[ext_resource type="Script" uid="uid://dq8w7ohpg8xpd" path="res://Scripts/TroopScripts/owl.gd" id="2_wmkke"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wmkke"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_5a64n")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="owl" type="AnimatedSprite2D" unique_id=112943050]
+scale = Vector2(0.46666667, 0.49425286)
+sprite_frames = SubResource("SpriteFrames_wmkke")
+script = ExtResource("2_wmkke")

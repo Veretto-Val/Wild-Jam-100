@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://julfwx3tow11"]
+
+[ext_resource type="Texture2D" uid="uid://c4lfhnhasg733" path="res://Assets/AutoBattlerSprites/rat_sprite.png" id="1_pmwci"]
+[ext_resource type="Script" uid="uid://doekeqmiv3giu" path="res://Scripts/TroopScripts/rat.gd" id="2_xl1m0"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xl1m0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_pmwci")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="rat" type="AnimatedSprite2D" unique_id=632455658]
+scale = Vector2(0.39489797, 0.33061224)
+sprite_frames = SubResource("SpriteFrames_xl1m0")
+script = ExtResource("2_xl1m0")

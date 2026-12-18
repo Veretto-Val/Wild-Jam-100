@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://ccax8u80awwc8"]
+
+[ext_resource type="Script" uid="uid://b8kctohbs2vct" path="res://Scripts/AutoBattlerScripts/prebattle.gd" id="1_donu1"]
+[ext_resource type="Texture2D" uid="uid://deye7cvfowogf" path="res://Assets/AutoBattlerSprites/battleground_sprite.jpg" id="7_l5ims"]
+
+[node name="Prebattle" type="Control" unique_id=1196246694]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_donu1")
+
+[node name="MainLayout" type="VBoxContainer" parent="." unique_id=933096658]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="UpgradePointsLabel" type="Label" parent="MainLayout" unique_id=961857828]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TeamDisplay" type="HBoxContainer" parent="MainLayout" unique_id=1592657015]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="CharacterUpgradeInfo" type="PanelContainer" parent="MainLayout" unique_id=1147465716]
+layout_mode = 2
+
+[node name="InfoLayout" type="VBoxContainer" parent="MainLayout/CharacterUpgradeInfo" unique_id=137604675]
+layout_mode = 2
+
+[node name="CharacterName" type="Label" parent="MainLayout/CharacterUpgradeInfo/InfoLayout" unique_id=1822112209]
+layout_mode = 2
+
+[node name="UpgradeLevel" type="Label" parent="MainLayout/CharacterUpgradeInfo/InfoLayout" unique_id=1756830199]
+layout_mode = 2
+
+[node name="AbilityDescription" type="Label" parent="MainLayout/CharacterUpgradeInfo/InfoLayout" unique_id=497126166]
+layout_mode = 2
+
+[node name="ButtonRow" type="HBoxContainer" parent="MainLayout/CharacterUpgradeInfo/InfoLayout" unique_id=1264108929]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="UpgradeButton" type="Button" parent="MainLayout/CharacterUpgradeInfo/InfoLayout/ButtonRow" unique_id=803441824]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Upgrade Troop"
+
+[node name="RemoveUpgradeButton" type="Button" parent="MainLayout/CharacterUpgradeInfo/InfoLayout/ButtonRow" unique_id=518783524]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Remove Upgrade"
+
+[node name="ActivateOwlButton" type="Button" parent="MainLayout" unique_id=177200676]
+layout_mode = 2
+text = "Use Owl Ability"
+
+[node name="AbilitySelection" type="PanelContainer" parent="MainLayout" unique_id=1036535543]
+layout_mode = 2
+
+[node name="ContinueButton" type="Button" parent="MainLayout" unique_id=1951904562]
+layout_mode = 2
+text = "Begin Battle"
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1595946507]
+z_index = -1
+position = Vector2(576.00006, 325.99997)
+scale = Vector2(1.8856211, 1.8837209)
+texture = ExtResource("7_l5ims")
+
+[connection signal="pressed" from="MainLayout/CharacterUpgradeInfo/InfoLayout/ButtonRow/UpgradeButton" to="." method="_on_upgrade_button_pressed"]
+[connection signal="pressed" from="MainLayout/CharacterUpgradeInfo/InfoLayout/ButtonRow/RemoveUpgradeButton" to="." method="_on_remove_upgrade_button_pressed"]
+[connection signal="pressed" from="MainLayout/ActivateOwlButton" to="." method="_on_activate_owl_button_pressed"]
+[connection signal="pressed" from="MainLayout/ContinueButton" to="." method="_on_continue_button_pressed"]

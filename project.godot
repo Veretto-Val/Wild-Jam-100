@@ -18,7 +18,6 @@ config/features=PackedStringArray("4.8", "Forward Plus")
 
 BattleData="*uid://rw072c8qgamu"
 
-
 [display]
 
 window/stretch/mode="canvas_items"

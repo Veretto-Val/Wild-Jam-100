@@ -1,0 +1,116 @@
+[gd_scene format=4 uid="uid://cav0rcei8jd3"]
+
+[ext_resource type="Texture2D" uid="uid://bq37a1405nioe" path="res://Assets/TileSet.png" id="1_colyf"]
+[ext_resource type="Script" uid="uid://b12lnlxayhdvi" path="res://Scripts/Map Controller.gd" id="1_iaat2"]
+[ext_resource type="Script" uid="uid://djkq53xtgcjym" path="res://Scripts/tile_map_layer.gd" id="2_colyf"]
+[ext_resource type="Texture2D" uid="uid://mtanswd3gf8v" path="res://Assets/Underground_TileSet.png" id="3_iaat2"]
+[ext_resource type="Texture2D" uid="uid://i64jp3k4vci3" path="res://Assets/Map_Cat_Temp.png" id="5_iaat2"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bhpou"]
+texture = ExtResource("1_colyf")
+0:1/0 = 0
+1:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+0:0/0 = 0
+1:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_s241u"]
+tile_shape = 3
+uv_clipping = true
+sources/0 = SubResource("TileSetAtlasSource_bhpou")
+
+[sub_resource type="Theme" id="Theme_k8ide"]
+default_font_size = 8
+
+[sub_resource type="Theme" id="Theme_pk0vh"]
+default_font_size = 8
+
+[node name="Frongle" type="Node2D" unique_id=976941043]
+texture_filter = 3
+position = Vector2(211, 238.99998)
+scale = Vector2(10, 10)
+script = ExtResource("1_iaat2")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1627966163]
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAABAAAAAAAAAAAAAAAAAP//AAAAAAAAAAABAP//AAAAAAAAAAABAAEAAAAAAAAAAAACAAAAAAAAAAAAAAABAP7/AAAAAAAAAAAAAP7/AAAAAAAAAAD///7/AAAAAAAAAAD+////AAAAAAAAAAD//wAAAAAAAAAAAAD/////AAAAAAAAAAD//wEAAAAAAAAAAAD//wIAAAAAAAAAAAD+/wEAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAAAAAAAAAACAAIAAAAAAAAAAAADAAIAAAAAAAAAAAAEAAIAAAAAAAAAAAAFAAIAAAAAAAAAAAAEAAEAAAAAAAAAAAADAAEAAAAAAAAAAAACAAEAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAEAP//AAAAAAAAAAAFAP7/AAAAAAAAAAAEAP7/AAAAAAAAAAADAP//AAAAAAAAAAADAP7/AAAAAAAAAAACAP//AAAAAAAAAAACAP7/AAAAAAAAAAAFAAEAAAAAAAAAAAAFAP//AAAAAAAAAAD+//7/AAAAAAAAAAD+/wAAAAAAAAAAAAD+/wIAAAAAAAAAAAD+/wMAAAAAAAAAAAD//wMAAAAAAAAAAAAAAAMAAAAAAAAAAAABAAMAAAAAAAAAAAACAAMAAAAAAAAAAAADAAMAAAAAAAAAAAAEAAMAAAAAAAAAAAAGAAAAAAAAAAAAAAAGAP7/AAAAAAAAAAAFAP3/AAAAAAAAAAAEAP3/AAAAAAAAAAADAP3/AAAAAAAAAAACAP3/AAAAAAAAAAABAP3/AAAAAAAAAAAAAP3/AAAAAAAAAAD///3/AAAAAAAAAAD+//3/AAAAAAAAAAD9//3/AAAAAAAAAAD9////AAAAAAAAAAD9/wAAAAAAAAAAAAD9/wEAAAAAAAAAAAD9/wMAAAAAAAAAAAD+/wQAAAAAAAAAAAD//wQAAAAAAAAAAAAAAAQAAAAAAAAAAAABAAQAAAAAAAAAAAACAAQAAAAAAAAAAAADAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAFAAQAAAAAAAAAAAAFAAMAAAAAAAAAAAAGAAIAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_s241u")
+script = ExtResource("2_colyf")
+
+[node name="TextureRect" type="TextureRect" parent="TileMapLayer" unique_id=507606690]
+z_index = -1
+offset_left = -39.4
+offset_top = -36.100002
+offset_right = 211.49997
+offset_bottom = 103.69998
+texture = ExtResource("3_iaat2")
+stretch_mode = 1
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1995735102]
+position = Vector2(36.999996, 7.800001)
+
+[node name="Move UI" type="Panel" parent="Camera2D" unique_id=136028042]
+offset_left = -57.6
+offset_top = -32.199997
+offset_right = 57.4
+offset_bottom = 32.800003
+theme = SubResource("Theme_k8ide")
+
+[node name="Label" type="Label" parent="Camera2D/Move UI" unique_id=1637837090]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_font_sizes/font_size = 8
+text = "Move how many troops?"
+horizontal_alignment = 1
+
+[node name="Cats" type="HBoxContainer" parent="Camera2D/Move UI" unique_id=641860439]
+layout_mode = 0
+offset_left = 0.6999999
+offset_top = 10.699996
+offset_right = 115.7
+offset_bottom = 23.699997
+theme = SubResource("Theme_pk0vh")
+
+[node name="TextureRect" type="TextureRect" parent="Camera2D/Move UI/Cats" unique_id=1140004542]
+custom_minimum_size = Vector2(10, 10)
+custom_maximum_size = Vector2(10, 10)
+layout_mode = 2
+texture = ExtResource("5_iaat2")
+
+[node name="Lower" type="Button" parent="Camera2D/Move UI/Cats" unique_id=1569796605]
+custom_minimum_size = Vector2(0, 10)
+custom_maximum_size = Vector2(-1, 10)
+layout_mode = 2
+size_flags_horizontal = 6
+text = "<"
+
+[node name="Amount" type="Label" parent="Camera2D/Move UI/Cats" unique_id=1778790275]
+layout_mode = 2
+text = "1"
+
+[node name="Higher" type="Button" parent="Camera2D/Move UI/Cats" unique_id=1195566707]
+custom_minimum_size = Vector2(0, 10)
+custom_maximum_size = Vector2(-1, 10)
+layout_mode = 2
+size_flags_horizontal = 6
+text = ">"
+
+[node name="Cancel" type="Button" parent="Camera2D/Move UI" unique_id=552900797]
+layout_mode = 0
+offset_left = 14.2
+offset_top = 51.399994
+offset_right = 48.2
+offset_bottom = 71.399994
+scale = Vector2(0.59819406, 0.52270734)
+text = "Cancel"
+
+[node name="Confirm" type="Button" parent="Camera2D/Move UI" unique_id=749676968]
+layout_mode = 0
+offset_left = 76.899994
+offset_top = 50.999996
+offset_right = 116.899994
+offset_bottom = 71.0
+scale = Vector2(0.59819406, 0.52270734)
+text = "Confirm"

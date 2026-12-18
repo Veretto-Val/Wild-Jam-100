@@ -4,6 +4,7 @@ var hovered_tile: Vector2i
 var selected_tile: Vector2i
 var last_tile: Vector2i
 
+var moving_ui: bool
 
 var theme: Theme
 
@@ -26,6 +27,7 @@ class CustomTileData:
 	
 	var current_owner: Owner
 	var cat_count: int
+	var dog_count: int
 	var owl_count: int
 	var raccoon_count: int
 	var turtle_count: int
@@ -40,6 +42,7 @@ class CustomTileData:
 	func _init():
 		current_owner = Owner.NOBODY
 		cat_count = 0
+		dog_count = 0
 		owl_count = 0
 		raccoon_count = 0
 		turtle_count = 0
@@ -66,8 +69,6 @@ var tile_data_dictionary: Dictionary[Vector2i, CustomTileData]
 
 
 func _ready():
-	theme = Theme.new()
-	theme.set_font_size("Font Size", "Label", 8)
 	
 	cat_img_resource = load("res://Assets/Map_Cat_Temp.png")
 	foodtile_img_resource = load("res://Assets/TileSprites/foodtile_sprite.png")
@@ -81,6 +82,7 @@ func _ready():
 		set_data(i, CustomTileData.new())
 
 		var a: CustomTileData = get_data(i)
+		
 		match i:
 			Vector2i(0, 0):
 				a.cat_count = 1
@@ -103,6 +105,12 @@ func _ready():
 				a.habitat_type = a.Habitat.RAT
 			Vector2i(5,-2):
 				a.habitat_type = a.Habitat.DOG
+		
+		
+		if a.cat_count > 0:
+			a.current_owner = CustomTileData.Owner.CATS
+		elif a.dog_count > 0:
+			a.current_owner = CustomTileData.Owner.DOGS
 		
 		tile_UI_update(i, false)
 
@@ -169,6 +177,7 @@ func display_tile_image(vbox: VBoxContainer, img_resource: Texture2D, img_size: 
 	img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	vbox.add_child(img)
 
+
 func display_troop(vbox: VBoxContainer, img_resource: Texture2D, troop_count: int):
 	var hbox: HBoxContainer = HBoxContainer.new()
 	hbox.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -202,10 +211,10 @@ func get_data(key: Vector2i):
 func select_tile(tile: Vector2i) -> bool:
 	var data: CustomTileData = get_data(tile)
 	if (data.current_owner == CustomTileData.Owner.CATS and 
-			data.cat_count > 0):
+			(data.cat_count > 0 or data.owl_count > 0 or data.raccoon_count > 0
+			or data.turtle_count > 0 or data.rat_count > 0)):
 		selected_tile = tile
 		set_cell(tile, 0, Vector2i(1, 0))
-		print("Selected!")
 		return true
 		
 	return false
@@ -218,7 +227,7 @@ func deselect_tile():
 
 
 func move_troops(old_tile, new_tile, cats, owls, raccoons, turtles, rats):
-	if fight:
+	if fight(cats, owls, raccoons, turtles, rats, new_tile):
 		var data: CustomTileData = get_data(old_tile)
 		data.cat_count -= cats
 		data.owl_count -= owls
@@ -235,7 +244,7 @@ func move_troops(old_tile, new_tile, cats, owls, raccoons, turtles, rats):
 		data.rat_count += rats
 		data.current_owner = CustomTileData.Owner.CATS
 		tile_UI_update(new_tile, false)
-		
+
 
 
 func fight(cats, owls, raccoons, turtles, rats, target_tile):
@@ -243,9 +252,9 @@ func fight(cats, owls, raccoons, turtles, rats, target_tile):
 
 
 ## Tells the sysmem to update the current selected and 
-## previously selected tile
+## previously selected tile if the moving_ui isn't up on the screen
 func _use_tile_data_runtime_update(coords: Vector2i) -> bool:
-	return coords == hovered_tile or coords == last_tile
+	return (coords == hovered_tile or coords == last_tile) and not moving_ui
 
 ## Lifts the tile up a little. Also resets the last tile that was lifted
 func _tile_data_runtime_update(coords: Vector2i, tile_data: TileData) -> void:

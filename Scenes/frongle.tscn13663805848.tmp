@@ -1,0 +1,258 @@
+[gd_scene format=4 uid="uid://cav0rcei8jd3"]
+
+[ext_resource type="Texture2D" uid="uid://bq37a1405nioe" path="res://Assets/TileSet.png" id="1_colyf"]
+[ext_resource type="Script" uid="uid://b12lnlxayhdvi" path="res://Scripts/Map Controller.gd" id="1_iaat2"]
+[ext_resource type="Script" uid="uid://djkq53xtgcjym" path="res://Scripts/tile_map_layer.gd" id="2_colyf"]
+[ext_resource type="Texture2D" uid="uid://mtanswd3gf8v" path="res://Assets/Underground_TileSet.png" id="3_iaat2"]
+[ext_resource type="Texture2D" uid="uid://i64jp3k4vci3" path="res://Assets/Map_Cat_Temp.png" id="5_iaat2"]
+[ext_resource type="Texture2D" uid="uid://dqcgn8updbddp" path="res://Assets/Map_Owl_Temp.png" id="6_k8ide"]
+[ext_resource type="Script" uid="uid://ck0ib57twt5ft" path="res://Scripts/amount.gd" id="6_n1i58"]
+[ext_resource type="Texture2D" uid="uid://d3rmpna2loorw" path="res://Assets/Map_Turtle_Temp.png" id="7_lrshh"]
+[ext_resource type="Texture2D" uid="uid://dyramgfgvvui7" path="res://Assets/Map_Raccoon_Temp.png" id="8_gbb5r"]
+[ext_resource type="Texture2D" uid="uid://bhmwbvpdlwdr1" path="res://Assets/Map_Rat_Temp.png" id="9_p4us8"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bhpou"]
+texture = ExtResource("1_colyf")
+0:1/0 = 0
+1:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+0:0/0 = 0
+1:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_s241u"]
+tile_shape = 3
+uv_clipping = true
+sources/0 = SubResource("TileSetAtlasSource_bhpou")
+
+[sub_resource type="Theme" id="Theme_k8ide"]
+default_font_size = 6
+
+[node name="Frongle" type="Node2D" unique_id=976941043]
+texture_filter = 3
+position = Vector2(211, 238.99998)
+scale = Vector2(10, 10)
+script = ExtResource("1_iaat2")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1627966163]
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAABAAAAAAAAAAAAAAAAAP//AAAAAAAAAAABAP//AAAAAAAAAAABAAEAAAAAAAAAAAACAAAAAAAAAAAAAAABAP7/AAAAAAAAAAAAAP7/AAAAAAAAAAD///7/AAAAAAAAAAD+////AAAAAAAAAAD//wAAAAAAAAAAAAD/////AAAAAAAAAAD//wEAAAAAAAAAAAD//wIAAAAAAAAAAAD+/wEAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAAAAAAAAAACAAIAAAAAAAAAAAADAAIAAAAAAAAAAAAEAAIAAAAAAAAAAAAFAAIAAAAAAAAAAAAEAAEAAAAAAAAAAAADAAEAAAAAAAAAAAACAAEAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAEAP//AAAAAAAAAAAFAP7/AAAAAAAAAAAEAP7/AAAAAAAAAAADAP//AAAAAAAAAAADAP7/AAAAAAAAAAACAP//AAAAAAAAAAACAP7/AAAAAAAAAAAFAAEAAAAAAAAAAAAFAP//AAAAAAAAAAD+//7/AAAAAAAAAAD+/wAAAAAAAAAAAAD+/wIAAAAAAAAAAAD+/wMAAAAAAAAAAAD//wMAAAAAAAAAAAAAAAMAAAAAAAAAAAABAAMAAAAAAAAAAAACAAMAAAAAAAAAAAADAAMAAAAAAAAAAAAEAAMAAAAAAAAAAAAGAAAAAAAAAAAAAAAGAP7/AAAAAAAAAAAFAP3/AAAAAAAAAAAEAP3/AAAAAAAAAAADAP3/AAAAAAAAAAACAP3/AAAAAAAAAAABAP3/AAAAAAAAAAAAAP3/AAAAAAAAAAD///3/AAAAAAAAAAD+//3/AAAAAAAAAAD9//3/AAAAAAAAAAD9////AAAAAAAAAAD9/wAAAAAAAAAAAAD9/wEAAAAAAAAAAAD9/wMAAAAAAAAAAAD+/wQAAAAAAAAAAAD//wQAAAAAAAAAAAAAAAQAAAAAAAAAAAABAAQAAAAAAAAAAAACAAQAAAAAAAAAAAADAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAFAAQAAAAAAAAAAAAFAAMAAAAAAAAAAAAGAAIAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_s241u")
+script = ExtResource("2_colyf")
+
+[node name="TextureRect" type="TextureRect" parent="TileMapLayer" unique_id=507606690]
+z_index = -1
+offset_left = -39.4
+offset_top = -36.100002
+offset_right = 211.49997
+offset_bottom = 103.69998
+texture = ExtResource("3_iaat2")
+stretch_mode = 1
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1995735102]
+position = Vector2(36.999996, 7.800001)
+
+[node name="Move UI" type="Panel" parent="Camera2D" unique_id=136028042]
+visible = false
+z_index = 4
+offset_left = -57.6
+offset_top = -32.199997
+offset_right = 57.4
+offset_bottom = 32.800003
+theme = SubResource("Theme_k8ide")
+
+[node name="Label" type="Label" parent="Camera2D/Move UI" unique_id=1637837090]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_font_sizes/font_size = 8
+text = "Move how many troops?"
+horizontal_alignment = 1
+
+[node name="Cats" type="HBoxContainer" parent="Camera2D/Move UI" unique_id=1224061542]
+layout_mode = 0
+offset_left = 0.6999998
+offset_top = 10.699996
+offset_right = 115.7
+offset_bottom = 20.699997
+
+[node name="TextureRect" type="TextureRect" parent="Camera2D/Move UI/Cats" unique_id=155292333]
+custom_minimum_size = Vector2(10, 10)
+custom_maximum_size = Vector2(10, 10)
+layout_mode = 2
+texture = ExtResource("5_iaat2")
+
+[node name="Lower" type="Button" parent="Camera2D/Move UI/Cats" unique_id=692697398]
+custom_minimum_size = Vector2(0, 7)
+custom_maximum_size = Vector2(-1, 7)
+layout_mode = 2
+size_flags_horizontal = 6
+text = "<"
+
+[node name="Amount" type="Label" parent="Camera2D/Move UI/Cats" unique_id=1477319610]
+layout_mode = 2
+text = "1"
+horizontal_alignment = 1
+script = ExtResource("6_n1i58")
+
+[node name="Higher" type="Button" parent="Camera2D/Move UI/Cats" unique_id=247211113]
+custom_minimum_size = Vector2(0, 7)
+custom_maximum_size = Vector2(-1, 7)
+layout_mode = 2
+size_flags_horizontal = 6
+text = ">"
+
+[node name="Owls" type="HBoxContainer" parent="Camera2D/Move UI" unique_id=1272618121]
+layout_mode = 0
+offset_left = 0.6999999
+offset_top = 19.599997
+offset_right = 115.7
+offset_bottom = 29.599997
+
+[node name="TextureRect" type="TextureRect" parent="Camera2D/Move UI/Owls" unique_id=1858386411]
+custom_minimum_size = Vector2(10, 10)
+custom_maximum_size = Vector2(10, 10)
+layout_mode = 2
+texture = ExtResource("6_k8ide")
+
+[node name="Lower" type="Button" parent="Camera2D/Move UI/Owls" unique_id=2126002111]
+custom_minimum_size = Vector2(0, 7)
+custom_maximum_size = Vector2(-1, 7)
+layout_mode = 2
+size_flags_horizontal = 6
+text = "<"
+
+[node name="Amount" type="Label" parent="Camera2D/Move UI/Owls" unique_id=1412857753]
+layout_mode = 2
+text = "1"
+script = ExtResource("6_n1i58")
+type = 1
+
+[node name="Higher" type="Button" parent="Camera2D/Move UI/Owls" unique_id=842180162]
+custom_minimum_size = Vector2(0, 7)
+custom_maximum_size = Vector2(-1, 7)
+layout_mode = 2
+size_flags_horizontal = 6
+text = ">"
+
+[node name="Turtles" type="HBoxContainer" parent="Camera2D/Move UI" unique_id=1819647286]
+layout_mode = 0
+offset_left = 0.6999999
+offset_top = 28.399996
+offset_right = 115.7
+offset_bottom = 38.4
+
+[node name="TextureRect" type="TextureRect" parent="Camera2D/Move UI/Turtles" unique_id=1532378827]
+custom_minimum_size = Vector2(10, 10)
+custom_maximum_size = Vector2(10, 10)
+layout_mode = 2
+texture = ExtResource("7_lrshh")
+
+[node name="Lower" type="Button" parent="Camera2D/Move UI/Turtles" unique_id=770156608]
+custom_minimum_size = Vector2(0, 7)
+custom_maximum_size = Vector2(-1, 7)
+layout_mode = 2
+size_flags_horizontal = 6
+text = "<"
+
+[node name="Amount" type="Label" parent="Camera2D/Move UI/Turtles" unique_id=273636821]
+layout_mode = 2
+text = "1"
+script = ExtResource("6_n1i58")
+type = 3
+
+[node name="Higher" type="Button" parent="Camera2D/Move UI/Turtles" unique_id=1417739071]
+custom_minimum_size = Vector2(0, 7)
+custom_maximum_size = Vector2(-1, 7)
+layout_mode = 2
+size_flags_horizontal = 6
+text = ">"
+
+[node name="Raccoons" type="HBoxContainer" parent="Camera2D/Move UI" unique_id=1176651798]
+layout_mode = 0
+offset_left = 0.6999999
+offset_top = 35.50001
+offset_right = 115.7
+offset_bottom = 45.500015
+
+[node name="TextureRect" type="TextureRect" parent="Camera2D/Move UI/Raccoons" unique_id=1386848710]
+custom_minimum_size = Vector2(10, 10)
+custom_maximum_size = Vector2(10, 10)
+layout_mode = 2
+texture = ExtResource("8_gbb5r")
+
+[node name="Lower" type="Button" parent="Camera2D/Move UI/Raccoons" unique_id=1676686048]
+custom_minimum_size = Vector2(0, 7)
+custom_maximum_size = Vector2(-1, 7)
+layout_mode = 2
+size_flags_horizontal = 6
+text = "<"
+
+[node name="Amount" type="Label" parent="Camera2D/Move UI/Raccoons" unique_id=2014466081]
+layout_mode = 2
+text = "1"
+script = ExtResource("6_n1i58")
+type = 2
+
+[node name="Higher" type="Button" parent="Camera2D/Move UI/Raccoons" unique_id=549164134]
+custom_minimum_size = Vector2(0, 7)
+custom_maximum_size = Vector2(-1, 7)
+layout_mode = 2
+size_flags_horizontal = 6
+text = ">"
+
+[node name="Rats" type="HBoxContainer" parent="Camera2D/Move UI" unique_id=261554133]
+layout_mode = 0
+offset_left = 0.6999999
+offset_top = 43.50003
+offset_right = 115.7
+offset_bottom = 53.500034
+
+[node name="TextureRect" type="TextureRect" parent="Camera2D/Move UI/Rats" unique_id=848160567]
+custom_minimum_size = Vector2(10, 10)
+custom_maximum_size = Vector2(10, 10)
+layout_mode = 2
+texture = ExtResource("9_p4us8")
+
+[node name="Lower" type="Button" parent="Camera2D/Move UI/Rats" unique_id=949018020]
+custom_minimum_size = Vector2(0, 7)
+custom_maximum_size = Vector2(-1, 7)
+layout_mode = 2
+size_flags_horizontal = 6
+text = "<"
+
+[node name="Amount" type="Label" parent="Camera2D/Move UI/Rats" unique_id=1663981421]
+layout_mode = 2
+text = "1"
+script = ExtResource("6_n1i58")
+type = 4
+
+[node name="Higher" type="Button" parent="Camera2D/Move UI/Rats" unique_id=1448790198]
+custom_minimum_size = Vector2(0, 7)
+custom_maximum_size = Vector2(-1, 7)
+layout_mode = 2
+size_flags_horizontal = 6
+text = ">"
+
+[node name="Cancel" type="Button" parent="Camera2D/Move UI" unique_id=552900797]
+layout_mode = 0
+offset_left = 14.2
+offset_top = 52.699997
+offset_right = 48.2
+offset_bottom = 72.7
+scale = Vector2(0.59819406, 0.52270734)
+text = "Cancel"
+
+[node name="Confirm" type="Button" parent="Camera2D/Move UI" unique_id=749676968]
+layout_mode = 0
+offset_left = 77.0
+offset_top = 52.899998
+offset_right = 117.0
+offset_bottom = 72.9
+scale = Vector2(0.59819406, 0.52270734)
+text = "Confirm"
+
+[connection signal="pressed" from="Camera2D/Move UI/Cats/Lower" to="Camera2D/Move UI/Cats/Amount" method="_on_lower_pressed"]
+[connection signal="pressed" from="Camera2D/Move UI/Cats/Higher" to="Camera2D/Move UI/Cats/Amount" method="_on_higher_pressed"]
+[connection signal="pressed" from="Camera2D/Move UI/Cancel" to="." method="_on_cancel_pressed"]
+[connection signal="pressed" from="Camera2D/Move UI/Confirm" to="." method="_on_confirm_pressed"]

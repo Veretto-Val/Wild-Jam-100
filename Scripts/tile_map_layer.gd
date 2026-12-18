@@ -1,6 +1,7 @@
-extends TileMapLayer
+class_name TileMapController extends TileMapLayer
 
 var hovered_tile: Vector2i
+var selected_tile: Vector2i
 var last_tile: Vector2i
 
 
@@ -71,10 +72,14 @@ func _ready():
 		if i == Vector2i(0, 0):
 			var a: CustomTileData = get_data(i)
 			a.cat_count = 1
+			a.current_owner = CustomTileData.Owner.CATS
+		
+		if i == Vector2i(2, 2):
+			var a: CustomTileData = get_data(i)
+			a.cat_count = 1
+			a.current_owner = CustomTileData.Owner.CATS
 		
 		tile_UI_update(i, false)
-		
-		
 
 
 func tile_UI_update(coords: Vector2i, elevate: bool):
@@ -125,6 +130,49 @@ func set_data(key: Vector2i, data: CustomTileData):
 
 func get_data(key: Vector2i):
 	return tile_data_dictionary.get(key)
+
+
+func select_tile(tile: Vector2i) -> bool:
+	var data: CustomTileData = get_data(tile)
+	if (data.current_owner == CustomTileData.Owner.CATS and 
+			data.cat_count > 0):
+		selected_tile = tile
+		set_cell(tile, 0, Vector2i(1, 0))
+		print("Selected!")
+		return true
+		
+	return false
+
+
+func deselect_tile():
+	if selected_tile != null and selected_tile != Vector2i(-99, -99):
+		set_cell(selected_tile, 0, Vector2i(0, 0))
+		selected_tile = Vector2i(-99, -99)
+
+
+func move_troops(old_tile, new_tile, cats, owls, raccoons, turtles, rats):
+	if fight:
+		var data: CustomTileData = get_data(old_tile)
+		data.cat_count -= cats
+		data.owl_count -= owls
+		data.raccoon_count -= raccoons
+		data.turtle_count -= turtles
+		data.rat_count -= rats
+		tile_UI_update(old_tile, false)
+		
+		data = get_data(new_tile)
+		data.cat_count += cats
+		data.owl_count += owls
+		data.raccoon_count += raccoons
+		data.turtle_count += turtles
+		data.rat_count += rats
+		data.current_owner = CustomTileData.Owner.CATS
+		tile_UI_update(new_tile, false)
+		
+
+
+func fight(cats, owls, raccoons, turtles, rats, target_tile):
+	return true
 
 
 ## Tells the sysmem to update the current selected and 

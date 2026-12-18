@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://b12lnlxayhdvi" path="res://Scripts/Map Controller.gd" id="1_iaat2"]
 [ext_resource type="Script" uid="uid://djkq53xtgcjym" path="res://Scripts/tile_map_layer.gd" id="2_colyf"]
 [ext_resource type="Texture2D" uid="uid://mtanswd3gf8v" path="res://Assets/Underground_TileSet.png" id="3_iaat2"]
-[ext_resource type="Texture2D" uid="uid://i64jp3k4vci3" path="res://Assets/Map_Cat_Temp.png" id="4_pk0vh"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bhpou"]
 texture = ExtResource("1_colyf")
@@ -17,6 +16,7 @@ texture = ExtResource("1_colyf")
 
 [sub_resource type="TileSet" id="TileSet_s241u"]
 tile_shape = 3
+uv_clipping = true
 sources/0 = SubResource("TileSetAtlasSource_bhpou")
 
 [node name="Frongle" type="Node2D" unique_id=976941043]
@@ -39,23 +39,35 @@ offset_bottom = 103.69998
 texture = ExtResource("3_iaat2")
 stretch_mode = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="TileMapLayer" unique_id=1903060009]
-visible = false
-offset_left = 3.9999998
-offset_top = 1.8000014
-offset_right = 36.0
-offset_bottom = 49.800003
-scale = Vector2(0.25, 0.25)
-alignment = 1
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1995735102]
+position = Vector2(36.999996, 7.800001)
 
-[node name="TextureRect" type="TextureRect" parent="TileMapLayer/VBoxContainer" unique_id=1844288867]
-layout_mode = 2
-texture = ExtResource("4_pk0vh")
-expand_mode = 4
+[node name="Move UI" type="Panel" parent="Camera2D" unique_id=136028042]
+offset_left = -57.6
+offset_top = -32.199997
+offset_right = 57.4
+offset_bottom = 32.800003
 
-[node name="Label" type="Label" parent="TileMapLayer/VBoxContainer" unique_id=1774450034]
-layout_mode = 2
-size_flags_horizontal = 4
+[node name="Cats" type="Control" parent="Camera2D/Move UI" unique_id=985327101]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -57.5
+offset_top = -22.500004
+offset_right = -17.5
+offset_bottom = 17.499996
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2.8699646, 0.39375)
+
+[node name="Label" type="Label" parent="Camera2D/Move UI" unique_id=1637837090]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
 theme_override_font_sizes/font_size = 8
-text = "1"
+text = "Move how many troops?"
 horizontal_alignment = 1

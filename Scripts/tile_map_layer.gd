@@ -69,6 +69,8 @@ var tile_data_dictionary: Dictionary[Vector2i, CustomTileData]
 
 
 func _ready():
+	selected_tile = Vector2i(-99, -99)
+	
 	
 	cat_img_resource = load("res://Assets/Map_Cat_Temp.png")
 	foodtile_img_resource = load("res://Assets/TileSprites/foodtile_sprite.png")
@@ -259,6 +261,9 @@ func _use_tile_data_runtime_update(coords: Vector2i) -> bool:
 ## Lifts the tile up a little. Also resets the last tile that was lifted
 func _tile_data_runtime_update(coords: Vector2i, tile_data: TileData) -> void:
 	if coords == hovered_tile:
+		if selected_tile != null and selected_tile != Vector2i(-99, -99):
+			if not get_surrounding_cells(selected_tile).has(coords):
+				return
 		tile_data.z_index = 1
 		tile_data.texture_origin += Vector2i(0, 3)
 		tile_UI_update(coords, true)

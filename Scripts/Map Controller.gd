@@ -45,27 +45,28 @@ func _input(event: InputEvent) -> void:
 			if not tile_selected:
 				tile_selected = tile_map_layer.select_tile(tile)
 			else:
-				moving_ui = true
-				$"Camera2D/Move UI".visible = true
-				tile_map_layer.moving_ui = true
-				target_tile = tile
-				
-				## There is 100% a cleaner way to do this. I don't really care
-				$"Camera2D/Move UI/Cats/Amount".reset()
-				$"Camera2D/Move UI/Cats/Amount".give_data(
-					tile_map_layer.get_data(tile_map_layer.selected_tile))
-				$"Camera2D/Move UI/Owls/Amount".reset()
-				$"Camera2D/Move UI/Owls/Amount".give_data(
-					tile_map_layer.get_data(tile_map_layer.selected_tile))
-				$"Camera2D/Move UI/Turtles/Amount".reset()
-				$"Camera2D/Move UI/Turtles/Amount".give_data(
-					tile_map_layer.get_data(tile_map_layer.selected_tile))
-				$"Camera2D/Move UI/Raccoons/Amount".reset()
-				$"Camera2D/Move UI/Raccoons/Amount".give_data(
-					tile_map_layer.get_data(tile_map_layer.selected_tile))
-				$"Camera2D/Move UI/Rats/Amount".reset()
-				$"Camera2D/Move UI/Rats/Amount".give_data(
-					tile_map_layer.get_data(tile_map_layer.selected_tile))
+				if tile_map_layer.get_surrounding_cells(tile_map_layer.selected_tile).has(tile):
+					moving_ui = true
+					$"Camera2D/Move UI".visible = true
+					tile_map_layer.moving_ui = true
+					target_tile = tile
+					
+					## There is 100% a cleaner way to do this. I don't really care
+					$"Camera2D/Move UI/Cats/Amount".reset()
+					$"Camera2D/Move UI/Cats/Amount".give_data(
+						tile_map_layer.get_data(tile_map_layer.selected_tile))
+					$"Camera2D/Move UI/Owls/Amount".reset()
+					$"Camera2D/Move UI/Owls/Amount".give_data(
+						tile_map_layer.get_data(tile_map_layer.selected_tile))
+					$"Camera2D/Move UI/Turtles/Amount".reset()
+					$"Camera2D/Move UI/Turtles/Amount".give_data(
+						tile_map_layer.get_data(tile_map_layer.selected_tile))
+					$"Camera2D/Move UI/Raccoons/Amount".reset()
+					$"Camera2D/Move UI/Raccoons/Amount".give_data(
+						tile_map_layer.get_data(tile_map_layer.selected_tile))
+					$"Camera2D/Move UI/Rats/Amount".reset()
+					$"Camera2D/Move UI/Rats/Amount".give_data(
+						tile_map_layer.get_data(tile_map_layer.selected_tile))
 				
 			
 		if event.button_index == 2:
